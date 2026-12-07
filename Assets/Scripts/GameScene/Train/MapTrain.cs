@@ -24,7 +24,7 @@ public class MapTrain : MonoBehaviour
 
     }
 
-    public void Move(float moveAmount)
+    public void Move(float moveAmount, bool forwards)
     {
         moveProgress += Time.deltaTime * moveAmount;
 
@@ -34,7 +34,7 @@ public class MapTrain : MonoBehaviour
             prevTile = curTile;
             curTile = nextTile;
             nextTile = (nextTile + 1) % map.trainTrack.Count;
-
+            
             if (map.grid[map.trainTrack[nextTile].x, map.trainTrack[nextTile].y].GetStation())
             {
                 GameManager.Instance.PrepareStation(map.grid[map.trainTrack[nextTile].x, map.trainTrack[nextTile].y].GetStation());

@@ -1,13 +1,10 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
-using System.IO;
 using System.Reflection;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using static System.Collections.Specialized.BitVector32;
 
 public class GameManager : MonoBehaviour
 {
@@ -24,24 +21,19 @@ public class GameManager : MonoBehaviour
     public CanvasManager canvasManager;
     public TrainManager trainManager;
     public StationPath stationPath;
-
     public StationSelection stationSelection;
     public PlayerManager playerManager;
-
     public ShopManager shopManager;
     public ContractManager contractManager;
     public PassengerGenerator passengerGenerator;
-
     public TriggerEffectHandler triggerEffectHandler;
-
     public DragManager dragManager;
-
     public ParticleEffectSpawner fxSpawner;
     public StationGenerator stationGenerator;
-
     public BGScroller bgScroller;
-
     public MapGrid mapGrid;
+
+    public bool forward = true;
 
     int upgradeCurrencyGain;
     int baseUpgradeCurrencyGain = 10;

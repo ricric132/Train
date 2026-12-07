@@ -27,6 +27,8 @@ public class TrainManager : MonoBehaviour
 
     public List<TrainCar> trainCars;
 
+    bool forwards = true;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -45,7 +47,7 @@ public class TrainManager : MonoBehaviour
 
         if (!stopped)
         {
-            trainIcon.Move(gameManager.trainMoveSimSpeed * driveSpeed);
+            trainIcon.Move(gameManager.trainMoveSimSpeed * driveSpeed, forwards);
             Station curStation = trainIcon.CheckStation();
             if (curStation != null && curStation != prevStation) 
             {
