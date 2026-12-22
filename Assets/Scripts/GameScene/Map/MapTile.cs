@@ -1,4 +1,6 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using static UnityEngine.Rendering.DebugUI;
 
 public class MapTile
 {
@@ -9,44 +11,38 @@ public class MapTile
     public bool empty;
     public bool loopStart;
 
-    private GameObject builtObject;
-    public GameObject BuiltObject
+    public BuildingTemplateSO buildingSO { get; private set; }
+    public GameObject builtObject { get; private set; }
+
+    public void SetBuiltObject(BuildingTemplateSO so, GameObject built)
     {
-        get
+        buildingSO = so;
+        if (builtObject)
         {
-            return builtObject;
+            Object.Destroy(builtObject);
+            Debug.Log("builtObject Overwritten");
         }
-        set
-        {
-            if (builtObject)
-            {
-                Object.Destroy(builtObject);
-                Debug.Log("builtObject Overwritten");
-            }
-            builtObject = value;
-        }
+        builtObject = built;
     }
 
-    private TerrainType terrain;
+    public TerrainType terrain { get; private set; }
+    public GameObject terrainObject { get; private set; }
 
 
-    private GameObject terrainObject;
-    public GameObject TerrainObject
+    public void SetTerrain(TerrainType terrain, GameObject obj)
     {
-        get
+
+        if (terrainObject)
         {
-            return terrainObject;
+            GameObject.Destroy(terrainObject);
+            Debug.Log("terrainObject Overwritten");
+
         }
-        set
-        {
-            if (terrainObject)
-            {
-                Object.Destroy(terrainObject);
-                Debug.Log("terrainObject Overwritten");
-            }
-            terrainObject = value;
-        }
+        this.terrain = terrain;
+        terrainObject = obj;
     }
+
+
 
     public GameObject trackTile;
     public GameObject TrackTile

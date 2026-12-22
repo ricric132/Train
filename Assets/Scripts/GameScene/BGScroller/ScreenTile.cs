@@ -1,41 +1,36 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ScreenTile : MonoBehaviour
 {
-    [SerializeField] Transform bg;
-    [SerializeField] Transform mg;
-    [SerializeField] Transform fg;
+    public BGScroller bgScroller;
 
-    [SerializeField] Sprite defaultTrack;
+    [SerializeField] protected Transform visualParent;
 
-    public Station renderedStation;
+    [SerializeField] protected Sprite defaultTrack;
 
-    Vector2Int curCoord;
 
-    public void RenderTile(Vector2Int coords)
+    protected Vector2Int curCoord;
+
+    public virtual void RenderTile(Vector2Int coords, Vector2Int backDir)
     {
-        if(coords == curCoord)
+        if (coords == curCoord)
         {
             return;
         }
-
-        //get fore ground and background later and render seperately on diff layers, for now just get cur tile
         MapTile curTile = GameManager.Instance.mapGrid.grid[coords.x, coords.y];
 
-
-        Station curStation = curTile.GetStation();
-        if(renderedStation && renderedStation != curStation)
+        ScreenTileVisualSO so = bgScroller.GetVisualSO(curTile.terrain, curTile.buildingSO, false);
+        if (so)
         {
-            renderedStation.gameObject.SetActive(false);
+            GameObject obj = Instantiate(so.prefab, visualParent);
+            obj.transform.localPosition = Vector3.zero;
         }
+    }
 
-        if (curStation)
-        {
-            curStation.transform.SetParent(transform);
-            curStation.transform.localPosition = Vector3.zero;
-            curStation.gameObject.SetActive(true);
-            renderedStation = curStation;
-        }
+    public virtual void CleanUp()
+    {
+
     }
 
 }

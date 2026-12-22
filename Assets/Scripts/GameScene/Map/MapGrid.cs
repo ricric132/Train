@@ -49,8 +49,7 @@ public class MapGrid : MonoBehaviour
     [SerializeField] Transform buildingParent;
     [SerializeField] Transform terrainParent;
 
-
-    [SerializeField] List<GameObject> terrainPrefabs;
+    public List<GameObject> terrainPrefabs;
 
 
     void Start()
@@ -74,7 +73,7 @@ public class MapGrid : MonoBehaviour
         PlaceStartingTile();
         
 
-        GameManager.Instance.bgScroller.GenerateScreenTiles(trainTrack);
+        GameManager.Instance.bgScroller.GenerateScreenTiles(trainTrack, true);
 
 
     }
@@ -88,12 +87,12 @@ public class MapGrid : MonoBehaviour
         for(int i = 0; i < template.occupiedSpaces.Count; i++)
         {
             Vector2Int offset = template.occupiedSpaces[i];
-            grid[coords.x + offset.x, coords.y + offset.y].BuiltObject = build;
+            grid[coords.x + offset.x, coords.y + offset.y].SetBuiltObject(template, build);
             grid[coords.x + offset.x, coords.y + offset.y].empty = false;
-            Debug.Log("Built " + grid[coords.x + offset.x, coords.y + offset.y].BuiltObject);
+            Debug.Log("Built " + grid[coords.x + offset.x, coords.y + offset.y].builtObject);
         }
 
-        if(template.GetTag() == "Station")
+        if(template.itemType == ItemType.Station)
         {
             build.GetComponent<StationTile>().station = stationPath.AddStation(template);
             build.GetComponent<StationTile>().coords = coords;
@@ -101,7 +100,7 @@ public class MapGrid : MonoBehaviour
         }
 
 
-        if (template.GetTag() == "Building")
+        if (template.itemType == ItemType.Building)
         {
             build.GetComponent<Building>().coords = coords;
             build.GetComponent<Building>().map = this;
@@ -159,8 +158,7 @@ public class MapGrid : MonoBehaviour
     {
         GameObject terrainBG = Instantiate(terrainPrefabs[(int)terrainType], GridCoordToWorldPos(coords.x, coords.y), Quaternion.identity);
         terrainBG.transform.SetParent(terrainParent);
-        grid[coords.x, coords.y].TerrainObject = terrainBG;
-
+        grid[coords.x, coords.y].SetTerrain(terrainType, terrainBG);
     }
 
 
@@ -321,8 +319,8 @@ public class MapGrid : MonoBehaviour
         }
         
 
-        grid[rand.x, rand.y].BuiltObject = Instantiate(stationTemplate.mapPrefab, GridCoordToWorldPos(rand.x, rand.y), Quaternion.identity);
-        grid[rand.x, rand.y].BuiltObject.GetComponent<StationTile>().station = stationPath.AddStation(stationTemplate);
+        grid[rand.x, rand.y].SetBuiltObject(stationTemplate, Instantiate(stationTemplate.mapPrefab, GridCoordToWorldPos(rand.x, rand.y), Quaternion.identity));
+        grid[rand.x, rand.y].builtObject.GetComponent<StationTile>().station = stationPath.AddStation(stationTemplate);
     }
 
     void PlaceStartingTile()
@@ -330,11 +328,11 @@ public class MapGrid : MonoBehaviour
         Vector2Int coord = trainTrack[0];
 
         grid[coord.x, coord.y].loopStart = true;
-        grid[coord.x, coord.y].BuiltObject = Instantiate(startTilePrefab, GridCoordToWorldPos(coord.x, coord.y), Quaternion.identity);
+        grid[coord.x, coord.y].SetBuiltObject(null, Instantiate(startTilePrefab, GridCoordToWorldPos(coord.x, coord.y), Quaternion.identity));
 
     }
 
-    bool InBounds(int x, int y)
+    public bool InBounds(int x, int y)
     {
         return (x >= 0 && x < width && y >= 0 && y < height);
     }

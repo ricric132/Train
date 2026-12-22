@@ -17,10 +17,10 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
+  - MidBG
+  - FarBG
+  - MidBGOverlay
+  - FarBGOverlay
   - 
   - 
   - 
@@ -44,7 +44,13 @@ TagManager:
   - 
   - 
   m_SortingLayers:
-  - name: Background
+  - name: BackgroundB
+    uniqueID: 3795109539
+    locked: 0
+  - name: BackgroundM
+    uniqueID: 3851239465
+    locked: 0
+  - name: BackgroundF
     uniqueID: 227902977
     locked: 0
   - name: TrainCar
@@ -55,6 +61,9 @@ TagManager:
     locked: 0
   - name: Foreground
     uniqueID: 1509311205
+    locked: 0
+  - name: Map
+    uniqueID: 4113657427
     locked: 0
   - name: PsudoUI
     uniqueID: 4249772309

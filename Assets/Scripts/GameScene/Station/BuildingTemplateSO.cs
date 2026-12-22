@@ -19,15 +19,6 @@ public class BuildingTemplateSO : ScriptableObject
 
     public int frequency;
 
-    public string GetTag()
-    {
-        if (mapPrefab)
-        {
-            return mapPrefab.tag;
-        }
-
-        return null;
-    }
 }
 
 public enum ItemType

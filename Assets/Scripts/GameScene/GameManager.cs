@@ -33,8 +33,6 @@ public class GameManager : MonoBehaviour
     public BGScroller bgScroller;
     public MapGrid mapGrid;
 
-    public bool forward = true;
-
     int upgradeCurrencyGain;
     int baseUpgradeCurrencyGain = 10;
     public int GetBaseCurrencyGain()
@@ -69,6 +67,10 @@ public class GameManager : MonoBehaviour
 
     public float trainMoveSimSpeed = 1;
     public float animationSimSpeed = 1;
+
+    public int loopNum = 1;
+    public int totalLoops = 2;
+
 
     private static GameManager _instance;
 
@@ -136,7 +138,6 @@ public class GameManager : MonoBehaviour
     void Update()
     {
         HandleInputs();
-        UpdateClock();
     }
 
 
@@ -150,23 +151,16 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    void UpdateClock()
-    {
-        if (trainManager.stopped)
+    public void ReachLastTrack()
+    {   
+        if(loopNum == totalLoops)
         {
-            return;
-        }
-
-        dayText.text = "DAY " + dayNum;
-        clockTimer += Time.deltaTime * clockSpeed * trainMoveSimSpeed;
-        clockText.text = dayClock.GetString(clockTimer);
-        
-
-        if (dayClock.CheckDayEnd(clockTimer))
-        {
-            Debug.Log("day end");
             StartCoroutine(EndDay());
         }
+
+
+        loopNum += 1;
+       
     }
 
     public void ToggleShop()
@@ -317,7 +311,7 @@ public class GameManager : MonoBehaviour
         ToggleContractMenu();
         QuotaIncreaseFunction();
 
-        bgScroller.GenerateScreenTiles(mapGrid.trainTrack);
+        bgScroller.GenerateScreenTiles(mapGrid.trainTrack, true);
 
         dayNum++;
         clockTimer = 0.0f;

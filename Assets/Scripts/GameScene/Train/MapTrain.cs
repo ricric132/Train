@@ -34,7 +34,12 @@ public class MapTrain : MonoBehaviour
             prevTile = curTile;
             curTile = nextTile;
             nextTile = (nextTile + 1) % map.trainTrack.Count;
-            
+
+            if (CheckLooped())
+            {
+                GameManager.Instance.ReachLastTrack();
+            }
+
             if (map.grid[map.trainTrack[nextTile].x, map.trainTrack[nextTile].y].GetStation())
             {
                 GameManager.Instance.PrepareStation(map.grid[map.trainTrack[nextTile].x, map.trainTrack[nextTile].y].GetStation());
