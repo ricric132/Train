@@ -315,6 +315,7 @@ public class GameManager : MonoBehaviour
 
         dayNum++;
         clockTimer = 0.0f;
+        loopNum = 1;
         yield return StartCoroutine(LeaveStation());
         trainManager.stopped = false;
     }

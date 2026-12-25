@@ -58,6 +58,7 @@ public class MapTile
                 Object.Destroy(trackTile);
                 Debug.Log("trackObject Overwritten");
             }
+            track = true;
             trackTile = value;
         }
     }

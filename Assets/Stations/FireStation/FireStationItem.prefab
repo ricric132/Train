@@ -170,8 +170,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03d9730882f06554e81b65872d75c808, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targets:
-  - Track
+  requiredBuildings: []
+  requiredTerrains: 
+  requireTrack: 1
 --- !u!210 &7956500346452077012
 SortingGroup:
   m_ObjectHideFlags: 0
@@ -181,7 +182,7 @@ SortingGroup:
   m_GameObject: {fileID: 2453859669072495849}
   m_Enabled: 1
   m_SortingLayerID: -45194987
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 1
   m_SortAtRoot: 0
 --- !u!61 &2829040362883817843
