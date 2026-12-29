@@ -1,14 +1,16 @@
+using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.InputSystem.LowLevel;
 
 public class MapTrain : MonoBehaviour
 {
     MapGrid map;
-    int prevTile;
     int curTile;
     int nextTile = 1;
     float moveProgress = 0;
     BGScroller bgScroller;
+
+    
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -26,19 +28,18 @@ public class MapTrain : MonoBehaviour
 
     public void Move(float moveAmount, bool forwards)
     {
+        int dir = 1;
+        if (!forwards)
+        {
+            dir = -1;
+        }
+
         moveProgress += Time.deltaTime * moveAmount;
 
         if (moveProgress >= 1)
         {
-
-            prevTile = curTile;
             curTile = nextTile;
-            nextTile = (nextTile + 1) % map.trainTrack.Count;
-
-            if (CheckLooped())
-            {
-                GameManager.Instance.ReachLastTrack();
-            }
+            nextTile = (nextTile + dir) % map.trainTrack.Count;
 
             if (map.grid[map.trainTrack[nextTile].x, map.trainTrack[nextTile].y].GetStation())
             {
@@ -51,7 +52,37 @@ public class MapTrain : MonoBehaviour
         Vector2 nextPos = map.GridCoordToWorldPos(NextCoords().x, NextCoords().y, centred: true);
         transform.position = Vector2.Lerp(curPos, nextPos, Mathf.Clamp(moveProgress, 0, 1));
 
-        bgScroller.UpdateBGScroller(curTile, moveProgress);
+        bgScroller.UpdateBGScroller(curTile, moveProgress, forwards);
+    }
+
+    public void PlaceTrain(int trackNum, bool forwards)
+    {
+        curTile = trackNum;
+        if (forwards)
+        {
+            nextTile = (curTile + 1) % map.trainTrack.Count;
+        }
+        else
+        {
+            nextTile = (curTile - 1) % map.trainTrack.Count;
+            if(nextTile < 0)
+            {
+                Debug.Log("going to negative track number, something gone wrong");
+                nextTile = map.trainTrack.Count - 1;
+            }
+        }
+    }
+
+    public void ResetDir(bool forwards)
+    {
+        if (forwards)
+        {
+            nextTile = (curTile + 1) % map.trainTrack.Count;
+        }
+        else
+        {
+            nextTile = (curTile - 1) % map.trainTrack.Count;
+        }
     }
 
     public Station CheckStation()

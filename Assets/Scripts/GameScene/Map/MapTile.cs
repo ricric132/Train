@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using static UnityEngine.Rendering.DebugUI;
@@ -44,7 +45,7 @@ public class MapTile
 
 
 
-    public GameObject trackTile;
+    private GameObject trackTile;
     public GameObject TrackTile
     {
         get
@@ -61,6 +62,18 @@ public class MapTile
             track = true;
             trackTile = value;
         }
+    }
+
+    public List<Portal> portals { get; private set; }
+
+    public void AddPortal(Portal portal)
+    {
+        portals.Add(portal);
+    }
+
+    public void RemovePortal(Portal portal)
+    {
+        portals.Remove(portal);
     }
 
     public MapTile(int _x, int _y)

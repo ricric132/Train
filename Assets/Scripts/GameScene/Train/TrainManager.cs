@@ -6,7 +6,7 @@ using UnityEngine;
 
 public class TrainManager : MonoBehaviour
 {
-    public List<Seat> seats; 
+    public List<Seat> seats;
 
     [SerializeField] CameraManager cameraManager;
 
@@ -27,7 +27,7 @@ public class TrainManager : MonoBehaviour
 
     public List<TrainCar> trainCars;
 
-    bool forwards = true;
+    public bool forwards { get; private set; } = true;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -35,7 +35,7 @@ public class TrainManager : MonoBehaviour
         trainIcon = FindFirstObjectByType<MapTrain>();
         gameManager = GameManager.Instance;
 
-        for(int i = 0; i < seats.Count; i++)
+        for (int i = 0; i < seats.Count; i++)
         {
             seats[i].seatOrder = (Seat.SeatOrder)(i % 3);
         }
@@ -411,6 +411,12 @@ public class TrainManager : MonoBehaviour
                 seats[i].contractDisableDuration -= 1;
             }
         }
+    }
+
+    public void FlipDir()
+    {
+        forwards = !forwards;
+        trainIcon.ResetDir(forwards);
     }
 
 }

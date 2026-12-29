@@ -68,8 +68,10 @@ public class GameManager : MonoBehaviour
     public float trainMoveSimSpeed = 1;
     public float animationSimSpeed = 1;
 
-    public int loopNum = 1;
+    public int loopNum = 0;
     public int totalLoops = 2;
+
+    bool atStart = true;
 
 
     private static GameManager _instance;
@@ -140,7 +142,6 @@ public class GameManager : MonoBehaviour
         HandleInputs();
     }
 
-
     void HandleInputs()
     {
         mouseOverUI = EventSystem.current.IsPointerOverGameObject();
@@ -151,16 +152,33 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void ReachLastTrack()
-    {   
-        if(loopNum == totalLoops)
+
+    public IEnumerator LoopComplete()
+    {
+        if (atStart)
         {
-            StartCoroutine(EndDay());
+            atStart = false;
+            bgScroller.GenerateScreenTiles(mapGrid.trainTrack, trainManager.forwards);
+            yield return StartCoroutine(LeaveStation());
+            yield break;
         }
 
-
         loopNum += 1;
-       
+
+        if (loopNum == totalLoops)
+        {
+            yield return StartCoroutine(EndDay());
+        }
+        else
+        {
+            //Do the animation
+
+            trainManager.FlipDir();
+            bgScroller.GenerateScreenTiles(mapGrid.trainTrack, trainManager.forwards);
+            yield return StartCoroutine(LeaveStation());
+        }
+
+        yield return null;
     }
 
     public void ToggleShop()
@@ -266,9 +284,9 @@ public class GameManager : MonoBehaviour
         state = GameState.PlayingAnimation;
 
         trainManager.stopped = true;
-        LoopComplete();
+        SetupUpgradeStation();
 
-        stationPath.GenerateUpgradeStation();
+        //stationPath.GenerateUpgradeStation();
         //yield return StartCoroutine(trainManager.SimulateEnterStation());
 
         trainManager.DecrimentContractDays();
@@ -291,7 +309,7 @@ public class GameManager : MonoBehaviour
     }
 
 
-    public void LoopComplete()
+    public void SetupUpgradeStation()
     {
         //stationSelection.RandomizeStationSelect();
         //GenerateStationChoices();
@@ -311,13 +329,14 @@ public class GameManager : MonoBehaviour
         ToggleContractMenu();
         QuotaIncreaseFunction();
 
-        bgScroller.GenerateScreenTiles(mapGrid.trainTrack, true);
 
         dayNum++;
         clockTimer = 0.0f;
-        loopNum = 1;
-        yield return StartCoroutine(LeaveStation());
-        trainManager.stopped = false;
+        loopNum = 0;
+        atStart = true;
+
+        yield return null;
+        //yield return StartCoroutine(LeaveStation());
     }
 
     public IEnumerator LeaveStation()

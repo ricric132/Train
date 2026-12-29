@@ -29,6 +29,8 @@ public class BGScroller : MonoBehaviour
     [SerializeField] List<ScreenTileVisualSO> screenTileSOs; 
     [SerializeField] List<ScreenTileVisualSO> fgscreenTileSOs;
 
+    [SerializeField] Transform upgradeStationTileStart;
+    [SerializeField] Transform upgradeStationTileEnd;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -149,15 +151,23 @@ public class BGScroller : MonoBehaviour
         l.Clear();
     }
 
-
-
-    public void UpdateBGScroller(int tileNum, float progress)
+    public void UpdateBGScroller(int tileNum, float progress, bool forwards)
     {
         //float fullLength = screensTiles.Count * tileSpacing;
 
-        fgParent.localPosition = new Vector3(-(tileNum + progress)*tileSpacing, 0, 0);
-        mgParent.localPosition = new Vector3(-(tileNum + progress)*tileSpacing*mgScale, -3, 0);
-        bgParent.localPosition = new Vector3(-(tileNum + progress)*tileSpacing*bgScale, -1, 0);
+        float processedProcess = progress;
+        int processedTileNum = tileNum;
+
+        if (!forwards)
+        {
+            processedProcess = progress;
+            processedTileNum = GameManager.Instance.mapGrid.trainTrack.Count - tileNum - 1;
+        }
+
+        fgParent.localPosition = new Vector3(-(processedTileNum + processedProcess) * tileSpacing, 0, 0);
+        mgParent.localPosition = new Vector3(-(processedTileNum + processedProcess) * tileSpacing * mgScale, -3, 0);
+        bgParent.localPosition = new Vector3(-(processedTileNum + processedProcess) * tileSpacing * bgScale, -1, 0);
+
         //Debug.Log(tileNum +" "+ progress);
     }
 

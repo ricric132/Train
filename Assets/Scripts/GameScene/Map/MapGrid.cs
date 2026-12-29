@@ -51,6 +51,7 @@ public class MapGrid : MonoBehaviour
 
     public List<GameObject> terrainPrefabs;
 
+    [SerializeField] BuildingTemplateSO endStationSO;
 
     void Start()
     {
@@ -70,12 +71,11 @@ public class MapGrid : MonoBehaviour
 
         GenerateLandscape();
         GeneratePath();
-        PlaceStartingTile();
+        PlaceTrackStart();
+        PlaceTrackEnd();
         
 
         GameManager.Instance.bgScroller.GenerateScreenTiles(trainTrack, true);
-
-
     }
 
     public void Build(Vector2Int coords, Rotation rotation, BuildingTemplateSO template)
@@ -170,18 +170,16 @@ public class MapGrid : MonoBehaviour
             Vector2Int coords = new Vector2Int(0, 0);
 
             coords.y = Random.Range(0, height);
-            BuildingTemplateSO randStation = GameManager.Instance.stationPath.GetRandomStation();
+            
             prevCoords = coords;
 
 
-            Build(coords, Rotation.right, randStation);
-
-            for (int i = 1; i < 3; i++)
+            for (int i = 1; i < 4; i++)
             {
                 coords.x = 1 + i * stationDistance + Random.Range(0, stationDistance);
                 coords.y = Random.Range(0, height);
 
-                randStation = GameManager.Instance.stationPath.GetRandomStation();
+                BuildingTemplateSO randStation = GameManager.Instance.stationPath.GetRandomStation();
 
                 Build(coords, Rotation.right, randStation);
 
@@ -323,19 +321,31 @@ public class MapGrid : MonoBehaviour
         grid[rand.x, rand.y].builtObject.GetComponent<StationTile>().station = stationPath.AddStation(stationTemplate);
     }
 
-    void PlaceStartingTile()
+    void PlaceTrackStart()
     {
         Vector2Int coord = trainTrack[0];
 
         grid[coord.x, coord.y].loopStart = true;
-        grid[coord.x, coord.y].SetBuiltObject(null, Instantiate(startTilePrefab, GridCoordToWorldPos(coord.x, coord.y), Quaternion.identity));
+        Build(coord, Rotation.right, endStationSO);
 
+    }
+
+    void PlaceTrackEnd()
+    {
+        Vector2Int lastTrack = trainTrack[trainTrack.Count-1];
+        BuildTrackPath(new List<Vector2Int>{ lastTrack, lastTrack + new Vector2Int(1,0)});
+
+        Vector2Int coord = lastTrack + new Vector2Int(1, 0);
+        grid[coord.x, coord.y].loopStart = true;
+        Build(coord, Rotation.right, endStationSO);
     }
 
     public bool InBounds(int x, int y)
     {
         return (x >= 0 && x < width && y >= 0 && y < height);
     }
+
+    
 
 }
 

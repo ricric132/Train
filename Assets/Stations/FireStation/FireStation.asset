@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemType: 0
   rarity: 0
-  baseCost: 0
+  baseCost: 5
   buildingName: Fire Station
   description: Summon 2 extra fire spirits
   prefab: {fileID: 5256096576525352009, guid: 7f404643c98deb6439cf0d4441816824, type: 3}
