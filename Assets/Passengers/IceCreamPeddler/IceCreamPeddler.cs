@@ -4,9 +4,9 @@ public class IceCreamPeddler : Passenger
 {
     int increaseAmt= 1;
 
-    public override void DoSeatedEffect(Seat _seat)
+    public override void DoSeatedEffect(Seat _seat, bool canTrigger = true)
     {
-        base.DoSeatedEffect(_seat);
+        base.DoSeatedEffect(_seat, canTrigger);
 
         for (int i = 0; i < trainManager.GetTrainCar(_seat).GetChillAmt() + 1; i++)
         {

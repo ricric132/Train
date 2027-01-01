@@ -7,7 +7,7 @@ public class LivingEngine : Passenger
 {
     int skipAmount = 1;
 
-    public override void DoSeatedEffect(Seat _seat)
+    public override void DoSeatedEffect(Seat _seat, bool canTrigger = true)
     {
         UpdateStationsRemaining(trainManager.GetTrainCar(_seat).GetWarmAmt()); 
     }

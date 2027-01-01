@@ -5,14 +5,22 @@ using UnityEngine;
 
 public class TriggerEffectHandler : MonoBehaviour
 {
-
     public List<IOnBoardEffect> onboardEffects { get; private set; } = new List<IOnBoardEffect>();
+
     public List<IOffBoardEffect> offboardEffects { get; private set; } = new List<IOffBoardEffect>();
+
     public List<IOnEnterStationEffect> enterStationEffects { get; private set; } = new List<IOnEnterStationEffect>();
+
     public List<IOnBoneGenEffect> boneGenEffects { get; private set; } = new List<IOnBoneGenEffect>();
+
     public List<IOnWarmGenEffect> warmGenEffects { get; private set; } = new List<IOnWarmGenEffect>();
+
     public List<IOnChillGenEffect> chillGenEffects { get; private set; } = new List<IOnChillGenEffect>();
+
     public List<IOnMoneyEarntEffect> onMoneyEarntEffects { get; private set; } = new List<IOnMoneyEarntEffect>();
+
+
+ 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -72,6 +80,48 @@ public class TriggerEffectHandler : MonoBehaviour
         }
     }
 
+    public void AddEffect(System.Object obj)
+    {
+        //Debug.Log("adding");
+
+        if (obj is IOnBoardEffect boardEffect)
+        {
+            //Debug.Log("successful addd" + monoBehaviour.name);
+
+            onboardEffects.Add(boardEffect);
+        }
+
+        if (obj is IOffBoardEffect offBoardEffect)
+        {
+            offboardEffects.Add(offBoardEffect);
+        }
+
+        if (obj is IOnEnterStationEffect stationEnterEffect)
+        {
+            enterStationEffects.Add(stationEnterEffect);
+        }
+
+        if (obj is IOnBoneGenEffect boneGenEffect)
+        {
+            boneGenEffects.Add(boneGenEffect);
+        }
+
+        if (obj is IOnWarmGenEffect warmGenEffect)
+        {
+            warmGenEffects.Add(warmGenEffect);
+        }
+
+        if (obj is IOnChillGenEffect chillGenEffect)
+        {
+            chillGenEffects.Add(chillGenEffect);
+        }
+
+        if (obj is IOnMoneyEarntEffect onMoneyEarnt)
+        {
+            onMoneyEarntEffects.Add(onMoneyEarnt);
+        }
+    }
+
     public void RemoveEffect(GameObject obj)
     {
         var tempMonoArray = obj.GetComponents<MonoBehaviour>();
@@ -93,6 +143,16 @@ public class TriggerEffectHandler : MonoBehaviour
                 enterStationEffects.Remove(stationEnterEffect);
             }
 
+            if (monoBehaviour is IOnWarmGenEffect warmGenEffect)
+            {
+                warmGenEffects.Remove(warmGenEffect);
+            }
+
+            if (monoBehaviour is IOnChillGenEffect chillGenEffect)
+            {
+                chillGenEffects.Remove(chillGenEffect);
+            }
+
             if (monoBehaviour is IOnBoneGenEffect boneGenEffect)
             {
                 boneGenEffects.Remove(boneGenEffect);
@@ -102,6 +162,44 @@ public class TriggerEffectHandler : MonoBehaviour
             {
                 onMoneyEarntEffects.Remove(onMoneyEarnt);
             }
+        }
+    }
+
+    public void RemoveEffect(System.Object obj)
+    {
+        if (obj is IOnBoardEffect boardEffect)
+        {
+            onboardEffects.Remove(boardEffect);
+        }
+
+        if (obj is IOffBoardEffect offBoardEffect)
+        {
+            offboardEffects.Remove(offBoardEffect);
+        }
+
+        if (obj is IOnEnterStationEffect stationEnterEffect)
+        {
+            enterStationEffects.Remove(stationEnterEffect);
+        }
+
+        if (obj is IOnWarmGenEffect warmGenEffect)
+        {
+            warmGenEffects.Remove(warmGenEffect);
+        }
+
+        if (obj is IOnChillGenEffect chillGenEffect)
+        {
+            chillGenEffects.Remove(chillGenEffect);
+        }
+
+        if (obj is IOnBoneGenEffect boneGenEffect)
+        {
+            boneGenEffects.Remove(boneGenEffect);
+        }
+
+        if (obj is IOnMoneyEarntEffect onMoneyEarnt)
+        {
+            onMoneyEarntEffects.Remove(onMoneyEarnt);
         }
     }
 

@@ -5,9 +5,9 @@ public class Necromancer : Passenger
 {
     [SerializeField] SpeciesSO boneConstructSO;
 
-    public override void DoSeatedEffect(Seat _seat)
+    public override void DoSeatedEffect(Seat _seat, bool canTrigger = true)
     {
-        base.DoSeatedEffect(_seat);
+        base.DoSeatedEffect(_seat, canTrigger);
 
         List<Seat> sameCarSeats = trainManager.GetSameCarSeats(_seat);
         int boneCount = 0;

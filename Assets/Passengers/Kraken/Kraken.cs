@@ -5,9 +5,9 @@ public class Kraken : Passenger
 {
     public List<SpeciesSO> spawnableObjects;
 
-    public override void DoSeatedEffect(Seat _seat)
+    public override void DoSeatedEffect(Seat _seat, bool canTrigger = true)
     {
-        base.DoSeatedEffect(_seat);
+        base.DoSeatedEffect(_seat, canTrigger);
 
         List<Seat> adj = trainManager.GetNeighboringSeats(seat);
 

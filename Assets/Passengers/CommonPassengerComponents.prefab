@@ -263,6 +263,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2543857582564072357}
+  - component: {fileID: 5558964683596845577}
   m_Layer: 0
   m_Name: CommonPassengerComponents
   m_TagString: Untagged
@@ -287,6 +288,23 @@ Transform:
   - {fileID: 9205810039599858160}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5558964683596845577
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2252864257449262311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe800185ba4a5fe45915ba1948388f67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  infoPanelPrefab: {fileID: 3164706386104871312, guid: 06dcd8afa6f852947a4f073b135b3db5, type: 3}
+  effectsCanvas: {fileID: 3073666649893579422}
+  destinationReachedIndicator: {fileID: 5331893518483412770}
+  coinText: {fileID: 1783002587461953795}
+  timeText: {fileID: 7361039961949844067}
 --- !u!1 &2334520215098153167
 GameObject:
   m_ObjectHideFlags: 0

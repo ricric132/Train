@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class FireSpirit : Passenger
 {
-    public override void DoSeatedEffect(Seat _seat)
+    public override void DoSeatedEffect(Seat _seat, bool canTrigger = true)
     {
-        base.DoSeatedEffect(_seat);
+        base.DoSeatedEffect(_seat, canTrigger);
         //StartCoroutine(trainManager.DoEffectOnNeighbours(IncreaseCoin, seat));
         trainManager.GetTrainCar(_seat).UpdateWarmAmt(1);
     }

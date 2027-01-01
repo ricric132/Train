@@ -6,7 +6,7 @@ using UnityEngine;
 
 public class Passenger : DragObj
 {
-    public GameObject infoPanelPrefab;
+    [HideInInspector] public GameObject infoPanelPrefab;
     [HideInInspector] public GameObject activeInfoPanel;
     [HideInInspector] public GameObject canvas;
 
@@ -19,11 +19,11 @@ public class Passenger : DragObj
     [HideInInspector] public Station station;
 
     [HideInInspector] public SpawnEffectPopup effectPopup;
-    public Transform effectsCanvas;
-    public GameObject destinationReachedIndicator;
+    Transform effectsCanvas;
+    GameObject destinationReachedIndicator;
 
-    public TextMeshProUGUI coinText;
-    public TextMeshProUGUI timeText;
+    TextMeshProUGUI coinText;
+    TextMeshProUGUI timeText;
     [HideInInspector] public TrainManager trainManager;
     [HideInInspector] public StationPath path;
     [HideInInspector] public PassengerGenerator passengerGenerator;
@@ -31,12 +31,14 @@ public class Passenger : DragObj
     [HideInInspector] public bool stillActive = true;
 
     bool awakeRan = false;
-    public bool startRan = false;
 
-    public bool partOfPool = false;
+    [HideInInspector] public bool startRan = false;
 
-    public PassengerAnimator passengerAnimator;
+    [HideInInspector] public bool partOfPool = false;
 
+    [HideInInspector] public PassengerAnimator passengerAnimator;
+
+    CommonPassengerComponents passengerComponents;
     
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -47,16 +49,26 @@ public class Passenger : DragObj
             return;
         }
 
+        AssignComponents();
+
         base.Awake();
         canOverlap = false;
         canvas = GameObject.Find("MainCanvas");
 
+        awakeRan = true;
+    }
+
+    void AssignComponents()
+    {
         effectPopup = GetComponent<SpawnEffectPopup>();
         passengerAnimator = GetComponent<PassengerAnimator>();
 
-
-        awakeRan = true;
-
+        passengerComponents = GetComponentInChildren<CommonPassengerComponents>();
+        coinText = passengerComponents.coinText;
+        timeText = passengerComponents.timeText;
+        effectsCanvas = passengerComponents.effectsCanvas;
+        destinationReachedIndicator = passengerComponents.destinationReachedIndicator;
+        infoPanelPrefab = passengerComponents.infoPanelPrefab;
 
     }
 
@@ -195,10 +207,13 @@ public class Passenger : DragObj
         }
     }
 
-    public virtual void DoSeatedEffect(Seat _seat) // this should probably be a coroutine
+    public virtual void DoSeatedEffect(Seat _seat, bool canTrigger = true) // this should probably be a coroutine
     {
         passengerAnimator.OnboardAnim();
-        StartCoroutine(triggerEffectHandler.TriggerOnBoard(this));
+        if (canTrigger)
+        {
+            StartCoroutine(triggerEffectHandler.TriggerOnBoard(this));
+        }
     }
 
     public virtual void OnDepart()

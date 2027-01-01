@@ -22,9 +22,9 @@ public class Imp : Passenger
         }
     }
 
-    public override void DoSeatedEffect(Seat _seat)
+    public override void DoSeatedEffect(Seat _seat, bool canTrigger = true)
     {
-        base.DoSeatedEffect(_seat);
+        base.DoSeatedEffect(_seat, canTrigger);
         
         if(Random.value < drunkness * 0.1f)
         {

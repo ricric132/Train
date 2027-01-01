@@ -4,9 +4,9 @@ using UnityEngine;
 
 public class Hydra : Passenger
 {
-    public override void DoSeatedEffect(Seat _seat)
+    public override void DoSeatedEffect(Seat _seat, bool canTrigger = true)
     {
-        base.DoSeatedEffect(_seat);
+        base.DoSeatedEffect(_seat, canTrigger);
 
         if (seat.seatOrder == Seat.SeatOrder.Front)
         {

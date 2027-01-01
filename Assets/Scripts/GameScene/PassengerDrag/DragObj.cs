@@ -17,8 +17,8 @@ public class DragObj : MonoBehaviour
     [HideInInspector] public bool locked;
 
     public GameObject visual;
-    public Vector3 defaultScale;
-    public Vector3 pickupScale;
+    [HideInInspector] public Vector3 defaultScale;
+    [HideInInspector] public Vector3 pickupScale;
 
     [HideInInspector] public GameManager gameManager;
 
